@@ -1,0 +1,17 @@
+<h1>TODO List</h1>
+
+<a href="{% url 'todo_create' %}">Create TODO</a>
+
+<ul>
+  {% for todo in todos %}
+    <li>
+      {% if todo.resolved %}<s>{{ todo.title }}</s>{% else %}{{ todo.title }}{% endif %}
+      — due: {{ todo.due_date|default:"None" }}
+
+      <a href="{% url 'todo_update' todo.pk %}">Edit</a>
+      <a href="{% url 'todo_delete' todo.pk %}">Delete</a>
+    </li>
+  {% empty %}
+    <li>No TODOs yet.</li>
+  {% endfor %}
+</ul>
